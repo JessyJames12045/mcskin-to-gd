@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unzip
+        run: for z in Skin3D*.zip; do unzip -o "$z"; done
       - uses: geode-sdk/build-geode-mod@main
         with:
           target: ${{ matrix.target }}
